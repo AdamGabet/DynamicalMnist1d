@@ -1,0 +1,39 @@
+seed: 7
+device: auto
+output_dir: runs/latent8_augdyn
+data:
+  modality: sequence
+  name: mnist1d
+  normalize: true
+  num_samples: 20000   # total dataset size (default 5000); more = better generalization
+model:
+  type: mlp_ae
+  latent_dim: 8
+  hidden_dims: [128, 64]
+training:
+  epochs: 100
+  batch_size: 128
+  optimizer: adamw
+  lr: 0.001
+  weight_decay: 0.001
+  reconstruction_loss: mse
+  denoising_std: 0.0
+  mask_ratio: 0.25      # zero out 25% of sequence positions — encoder sees corrupted signal, target is clean
+  template_targets: false  # set true to use per-class mean as reconstruction target instead of the noisy input
+  aug_shift_frac: 0.20  # random circular shift per batch; loss on reconstructing the shifted signal
+  latent_l2: 0.1        # penalize ||z||² — pushes latent codes toward origin, tightens attractor clusters
+dynamics:
+  max_steps: 500
+  abs_tolerance: 0.00001
+  relative_tolerance: 0.00001
+  cycle_tolerance: 0.0001
+  augmentation:
+    enabled: true
+    shift_frac: 0.25    # circular shift up to 25% of sequence length
+    scale_low: 1.0      # isometric augmentation only — removes degenerate zero-amplitude attractors
+    scale_high: 1.0
+analysis:
+  n_initial_points: 30    # 3 per class is enough to map attractors; keep analysis fast
+  dedup_metric: euclidean
+  dedup_threshold: 0.10
+  estimate_jacobian: true

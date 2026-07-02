@@ -1,0 +1,46 @@
+seed: 7
+device: auto
+output_dir: runs/latent8_masked
+
+data:
+  modality: sequence
+  name: mnist1d
+  normalize: true
+  num_samples: 20000
+
+model:
+  type: mlp_ae
+  latent_dim: 8
+  hidden_dims: [128, 64]
+  output_dim: null          # symmetric 40-pt — decoder stays in-distribution for dynamics
+
+training:
+  epochs: 150
+  batch_size: 128
+  optimizer: adamw
+  lr: 0.001
+  weight_decay: 0.001
+  reconstruction_loss: mse
+  denoising_std: 0.05       # mild noise on top of masking for extra robustness
+  mask_ratio: 0.35          # mask 35% of positions — encoder must learn class identity,
+                            # not just copy; similar pressure to BERT masked language modeling
+  template_targets: false
+  aug_shift_frac: 0.25      # match dynamics shift range exactly
+  latent_l2: 0.05           # mild — don't over-compress; need 10 classes to be separable
+
+dynamics:
+  max_steps: 500
+  abs_tolerance: 0.00001
+  relative_tolerance: 0.00001
+  cycle_tolerance: 0.0001
+  augmentation:
+    enabled: true
+    shift_frac: 0.25        # same as training aug_shift_frac
+    scale_low: 1.0
+    scale_high: 1.0
+
+analysis:
+  n_initial_points: 100     # more points for richer attractor picture
+  dedup_metric: euclidean
+  dedup_threshold: 0.10
+  estimate_jacobian: true

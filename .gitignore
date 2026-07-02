@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+runs/
+*.egg-info/
+mnist1d_data*.pkl
+.DS_Store
+.claude/
+.opencode/
+.wolf/
+.jj/
+*.pdf
+*.png

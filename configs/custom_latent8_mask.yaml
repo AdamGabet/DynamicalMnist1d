@@ -1,0 +1,40 @@
+seed: 7
+device: auto
+output_dir: runs/latent8_augdyn
+data:
+  modality: sequence
+  name: mnist1d
+  normalize: true
+  num_samples: 20000
+model:
+  type: mlp_ae
+  latent_dim: 16
+  hidden_dims:
+  - 128
+  - 64
+training:
+  epochs: 500
+  batch_size: 128
+  optimizer: adamw
+  lr: 0.001
+  weight_decay: 0.001
+  reconstruction_loss: mse
+  denoising_std: 0.0
+  mask_ratio: 0.4
+  aug_shift_frac: 0.2
+  latent_l2: 0.0
+dynamics:
+  max_steps: 1000
+  abs_tolerance: 1.0e-05
+  relative_tolerance: 1.0e-05
+  cycle_tolerance: 0.0001
+  augmentation:
+    enabled: true
+    shift_frac: 0.25
+    scale_low: 1.0
+    scale_high: 1.0
+analysis:
+  n_initial_points: 100
+  dedup_metric: euclidean
+  dedup_threshold: 0.1
+  estimate_jacobian: true

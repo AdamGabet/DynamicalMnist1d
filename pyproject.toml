@@ -1,0 +1,27 @@
+[project]
+name = "encoder-dynamical"
+version = "0.1.0"
+description = "Dataset-agnostic latent dynamics tools for autoencoders, with MNIST1D demos."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "matplotlib>=3.8",
+  "mnist1d>=0.0.2.post1",
+  "numba>=0.58",
+  "numpy>=1.26",
+  "pacmap>=0.9.1",
+  "plotly>=5.20",
+  "pyyaml>=6.0",
+  "scikit-learn>=1.4",
+  "scipy>=1.11",
+  "streamlit>=1.36",
+  "torch>=2.2",
+  "umap-learn>=0.5.6",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

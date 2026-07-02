@@ -1,0 +1,36 @@
+seed: 7
+device: auto
+output_dir: runs/my_experiment
+data:
+  name: mnist1d
+  normalize: true
+  num_samples: 5000
+model:
+  type: mlp_ae
+  latent_dim: 16
+  hidden_dims:
+  - 128
+  - 64
+training:
+  epochs: 100
+  batch_size: 128
+  lr: 0.001
+  weight_decay: 0.01
+  denoising_std: 0.0
+  aug_shift_frac: 0.2
+  latent_l2: 0.0
+dynamics:
+  max_steps: 1000
+  abs_tolerance: 1.0e-05
+  relative_tolerance: 1.0e-05
+  cycle_tolerance: 0.0001
+  augmentation:
+    enabled: true
+    shift_frac: 0.25
+    scale_low: 1.0
+    scale_high: 1.0
+analysis:
+  n_initial_points: 200
+  dedup_threshold: 0.1
+  dedup_metric: euclidean
+  estimate_jacobian: true
